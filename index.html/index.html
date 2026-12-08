@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c">
+<title>DropFlow V2 — Финансы под контролем</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #08090c;
+    --card: #111318;
+    --white: #f5f6f8;
+    --gray: #9298a5;
+    --accent: #a4baff;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    top: -350px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(92,120,255,.13);
+    filter: blur(130px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-link {
+    color: var(--gray);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+.nav-button {
+    padding: 12px 19px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: white;
+    color: black;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 115px 0 90px;
+    position: relative;
+}
+
+.version {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid rgba(164,186,255,.25);
+    background: rgba(164,186,255,.07);
+    border-radius: 30px;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 88px);
+    line-height: 1.04;
+    letter-spacing: -5px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    background: linear-gradient(100deg,#fff,#8faaff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 570px;
+    margin: 27px auto 34px;
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.primary-button {
+    background: #e9edff;
+    color: #090b12;
+    padding: 16px 27px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    background: white;
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    padding: 16px 27px;
+    border-radius: 13px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.secondary-button:hover {
+    background: rgba(255,255,255,.07);
+}
+
+/* HERO IMAGE */
+
+.hero-image {
+    margin: 75px auto 0;
+    max-width: 850px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 12px;
+    background: rgba(255,255,255,.025);
+    box-shadow: 0 35px 100px rgba(0,0,0,.5);
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 95px 0;
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-size: clamp(30px,5vw,49px);
+    letter-spacing: -2px;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 580px;
+}
+
+/* FEATURES */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.feature {
+    background: linear-gradient(145deg,#151820,#0e1015);
+    border: 1px solid var(--border);
+    padding: 29px;
+    border-radius: 19px;
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    border-color: rgba(164,186,255,.3);
+}
+
+.feature-number {
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 32px;
+}
+
+.feature h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--gray);
+}
+
+/* SCREENSHOTS */
+
+.screenshots {
+    background: rgba(255,255,255,.018);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.screenshots-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    background: #101218;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    overflow: hidden;
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 11px;
+    transition: .4s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.025);
+}
+
+.gallery-caption {
+    padding: 17px 9px 10px;
+}
+
+.gallery-caption h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.gallery-caption p {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+/* BIG FEATURE */
+
+.big-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.big-feature-image {
+    background: #11141b;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 20px;
+}
+
+.big-feature-image img {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+.check-list {
+    list-style: none;
+    margin-top: 28px;
+}
+
+.check-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: #d3d6df;
+}
+
+.check-list li::before {
+    content: "✓";
+    color: var(--accent);
+    margin-right: 12px;
+}
+
+/* PRICE */
+
+.price-section {
+    text-align: center;
+}
+
+.price-card {
+    max-width: 470px;
+    margin: 40px auto 0;
+    padding: 42px;
+    border-radius: 24px;
+    background: linear-gradient(145deg,#171b26,#0d0f14);
+    border: 1px solid rgba(164,186,255,.22);
+    box-shadow: 0 25px 90px rgba(0,0,0,.3);
+}
+
+.price-label {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.price {
+    font-size: 58px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    margin: 20px 0 5px;
+}
+
+.price-subtitle {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.price-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 30px 0;
+}
+
+.price-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.price-card .primary-button {
+    display: block;
+}
+
+/* FINAL */
+
+.final-section {
+    text-align: center;
+    padding: 110px 0;
+    border-top: 1px solid var(--border);
+}
+
+.final-section h2 {
+    font-size: clamp(35px,6vw,60px);
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+}
+
+.final-section p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 auto 30px;
+    max-width: 480px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer p {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+/* ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+    nav {
+        height: 70px;
+    }
+
+    .nav-link {
+        display: none;
+    }
+
+    .hero {
+        padding: 85px 0 60px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .hero-image {
+        margin-top: 50px;
+        padding: 7px;
+        border-radius: 16px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature {
+        padding: 24px;
+    }
+
+    .screenshots-header {
+        display: block;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .big-feature {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .price-card {
+        padding: 30px 23px;
+    }
+
+    .price {
+        font-size: 50px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+    <a href="#" class="logo">DROP<span>FLOW</span></a>
+    <a href="#features" class="nav-link">Возможности</a>
+    <a href="#screenshots" class="nav-link">Интерфейс</a>
+    <a href="#price" class="nav-button">Приобрести V2</a>
+</nav>
+
+</div>
+
+<!-- HERO -->
+
+<header class="hero">
+<div class="container">
+
+    <div class="version">DROPFlow V2 · НОВАЯ ВЕРСИЯ</div>
+
+    <h1>
+        Твой бизнес.<br>
+        <span>Под контролем.</span>
+    </h1>
+
+    <p>
+        DropFlow V2 — инструмент для управления продажами,
+        финансами и товарами в одном месте.
+        Больше контроля. Меньше хаоса.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#price" class="primary-button">Получить DropFlow V2</a>
+        <a href="#features" class="secondary-button">Изучить возможности</a>
+    </div>
+
+    <div class="hero-image">
+        <!-- ГЛАВНОЕ ФОТО ПРИЛОЖЕНИЯ -->
+        <img src="images/main.jpg" alt="DropFlow V2 — главный экран">
+    </div>
+
+</div>
+</header>
+
+<!-- FEATURES -->
+
+<section id="features">
+<div class="container reveal">
+
+    <div class="section-label">ВОЗМОЖНОСТИ</div>
+
+    <h2 class="section-title">
+        Всё необходимое.<br>
+        В одной системе.
+    </h2>
+
+    <p class="section-description">
+        DropFlow объединяет ключевые инструменты,
+        которые помогают управлять торговлей
+        и контролировать финансовые результаты.
+    </p>
+
+    <div class="features-grid">
+
+        <div class="feature">
+            <div class="feature-number">01 / ФИНАНСЫ</div>
+            <h3>Финансовая аналитика</h3>
+            <p>
+                Контролируй доходы, расходы, прибыль
+                и финансовые результаты бизнеса.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-number">02 / ТОВАРЫ</div>
+            <h3>Управление ассортиментом</h3>
+            <p>
+                Добавляй товары, фиксируй закупочную
+                стоимость, цену продажи и статус.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-number">03 / АККАУНТЫ</div>
+            <h3>Несколько аккаунтов</h3>
+            <p>
+                Разделяй разные направления торговли
+                и переключайся между аккаунтами.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-number">04 / РАСХОДЫ</div>
+            <h3>Дополнительные расходы</h3>
+            <p>
+                Учитывай комиссии, доставку,
+                продвижение и другие затраты.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-number">05 / СТАТИСТИКА</div>
+            <h3>Наглядная статистика</h3>
+            <p>
+                Анализируй продажи, прибыльность
+                товаров и динамику финансов.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-number">06 / НАДЁЖНОСТЬ</div>
+            <h3>Резервное копирование</h3>
+            <p>
+                Создавай резервные копии своих
+                данных и восстанавливай информацию.
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- SCREENSHOTS -->
+
+<section class="screenshots" id="screenshots">
+<div class="container reveal">
+
+    <div class="screenshots-header">
+        <div>
+            <div class="section-label">ИНТЕРФЕЙС</div>
+            <h2 class="section-title">Посмотри ближе.</h2>
+            <p class="section-description">
+                Продуманный интерфейс и все инструменты
+                для ежедневной работы.
+            </p>
+        </div>
+    </div>
+
+    <div class="gallery">
+
+        <div class="gallery-item">
+            <img src="images/screen-01.jpg" alt="Главная страница">
+            <div class="gallery-caption">
+                <h3>Главная панель</h3>
+                <p>Основные финансовые показатели бизнеса</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/screen-02.jpg" alt="Ассортимент">
+            <div class="gallery-caption">
+                <h3>Ассортимент</h3>
+                <p>Управление товарами и продажами</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/screen-03.jpg" alt="Статистика">
+            <div class="gallery-caption">
+                <h3>Статистика</h3>
+                <p>Анализ доходов и результатов</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/screen-04.jpg" alt="Финансы">
+            <div class="gallery-caption">
+                <h3>Финансы</h3>
+                <p>Полный контроль денежных операций</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- MULTI ACCOUNTS -->
+
+<section>
+<div class="container">
+
+    <div class="big-feature reveal">
+
+        <div class="big-feature-image">
+            <img src="images/accounts.jpg" alt="Аккаунты DropFlow V2">
+        </div>
+
+        <div>
+            <div class="section-label">БОЛЬШЕ ВОЗМОЖНОСТЕЙ</div>
+
+            <h2 class="section-title">
+                Один инструмент.<br>
+                Несколько аккаунтов.
+            </h2>
+
+            <p class="section-description">
+                Управляй несколькими направлениями
+                торговли отдельно. Каждый аккаунт
+                имеет собственные товары, показатели
+                и финансовую статистику.
+            </p>
+
+            <ul class="check-list">
+                <li>Создание дополнительных аккаунтов</li>
+                <li>Быстрое переключение между ними</li>
+                <li>Отдельный учёт финансов</li>
+                <li>Удобное управление торговлей</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- FINANCES -->
+
+<section>
+<div class="container">
+
+    <div class="big-feature reveal">
+
+        <div>
+            <div class="section-label">ФИНАНСОВЫЙ КОНТРОЛЬ</div>
+
+            <h2 class="section-title">
+                Знай реальную<br>
+                прибыль.
+            </h2>
+
+            <p class="section-description">
+                Отслеживай движение денег,
+                учитывай дополнительные затраты
+                и анализируй эффективность продаж.
+                Все важные показатели собраны
+                в единой системе.
+            </p>
+
+            <ul class="check-list">
+                <li>Учёт доходов и расходов</li>
+                <li>Расчёт прибыли от продаж</li>
+                <li>Дополнительные затраты</li>
+                <li>Графики и финансовая статистика</li>
+            </ul>
+        </div>
+
+        <div class="big-feature-image">
+            <img src="images/finance.jpg" alt="Финансовая аналитика">
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- PRICE -->
+
+<section class="price-section" id="price">
+<div class="container reveal">
+
+    <div class="section-label">ДОСТУП К DROPFlow V2</div>
+
+    <h2 class="section-title">
+        Один раз.<br>Навсегда.
+    </h2>
+
+    <p class="section-description" style="margin:auto">
+        Никаких ежемесячных платежей
+        и обязательных подписок.
+    </p>
+
+    <div class="price-card">
+
+        <div class="price-label">Полная версия DropFlow V2</div>
+
+        <div class="price">1 490 ₽</div>
+
+        <div class="price-subtitle">ЕДИНОРАЗОВАЯ ПОКУПКА</div>
+
+        <div class="price-divider"></div>
+
+        <p>
+            Полный доступ к возможностям V2.
+            Бесплатные исправления ошибок
+            и обновления в рамках второй версии.
+        </p>
+
+        <a href="https://t.me/dropflow_app"
+           target="_blank"
+           class="primary-button">
+            Перейти в Telegram
+        </a>
+
+    </div>
+
+</div>
+</section>
+
+<!-- FINAL -->
+
+<section class="final-section">
+<div class="container reveal">
+
+    <div class="section-label">DROPFlow V2</div>
+
+    <h2>
+        Пора навести<br>
+        порядок в бизнесе.
+    </h2>
+
+    <p>
+        Перейди на новый уровень управления торговлей.
+        Контролируй процессы, анализируй результаты
+        и принимай решения на основе цифр.
+    </p>
+
+    <a href="https://t.me/dropflow_app"
+       target="_blank"
+       class="primary-button">
+        Новости и доступ к DropFlow V2
+    </a>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container footer-content">
+
+    <div class="logo">DROP<span>FLOW</span></div>
+
+    <p>© 2026 DropFlow. Все права защищены.</p>
+
+    <a href="https://t.me/dropflow_app"
+       target="_blank"
+       class="nav-link">
+        Telegram
+    </a>
+
+</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
